@@ -1,0 +1,15 @@
+Title: Fs multiplier
+Section: Probe
+Control type: setting
+
+Summary: Sets the sampling frequency as a multiple of the center frequency.
+
+What it means
+The backend sets `param.fs = fc * fs_multiplier`, with a minimum multiplier of four.
+
+How it affects the result
+- A higher multiplier gives finer time sampling and can better resolve pulse timing, at the cost of longer RF arrays and slower runs.
+- A lower multiplier is faster and smaller, but if pushed too low it can reduce fidelity or leave little safety margin.
+
+Practical notes
+- For early concept work, moderate values are often the best trade-off between accuracy and responsiveness.

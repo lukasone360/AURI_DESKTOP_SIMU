@@ -1,0 +1,15 @@
+Title: Load Built-in Defaults
+Section: Probe
+Control type: button
+
+Summary: Copies the selected built-in PyMUST probe parameters into the editable controls.
+
+What it does
+This button reads the currently selected built-in probe and updates fields such as element count, center frequency, pitch, width, kerf, bandwidth, and other basic properties.
+
+What changes when you use it
+- It gives you a clean starting point from a known probe definition before you begin tuning values.
+- It can overwrite manual edits in the probe controls, so use it intentionally once you have selected the probe you want.
+
+Practical notes
+- The button also repopulates a matching manual linear layout preview based on the current element count and pitch.

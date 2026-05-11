@@ -1,0 +1,15 @@
+Title: Kerf (mm)
+Section: Probe
+Control type: setting
+
+Summary: Sets the gap between neighboring elements.
+
+What it means
+Kerf is the inactive spacing between elements. PyMUST can use width or kerf in directivity-related calculations.
+
+How it affects the result
+- Increasing kerf reduces active fill factor and usually makes the aperture more sparsely filled.
+- Reducing kerf increases active width for a given pitch and can change directivity and auto f-number estimation.
+
+Practical notes
+- Width and kerf should stay physically consistent with pitch when you are describing a real probe concept.

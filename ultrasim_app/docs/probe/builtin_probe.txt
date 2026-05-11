@@ -1,0 +1,15 @@
+Title: Built-in probe
+Section: Probe
+Control type: setting
+
+Summary: Selects which named PyMUST probe model to load in built-in mode.
+
+What it means
+The app passes this name to `pymust.getparam(...)` and then exposes the returned defaults in the GUI. Current built-ins in this app include: L11-5V, L12-3V, C5-2V, P4-2V, PA4-2/20, L9-4/38, LA530, L14-5/38, L14-5W/60, P6-3.
+
+How it affects the result
+- Changing the built-in probe can alter element count, pitch, center frequency, curvature, and other defaults all at once.
+- This is often the fastest way to compare how an existing linear, phased, or convex probe behaves on the same phantom.
+
+Practical notes
+- After choosing a built-in model, use Load Built-in Defaults to refresh the editable fields from that probe definition.

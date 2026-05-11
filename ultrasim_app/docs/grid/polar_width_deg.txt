@@ -1,0 +1,15 @@
+Title: Polar width
+Section: Image / Pressure Grid
+Control type: setting
+
+Summary: Sets the angular width of a polar grid when the grid mode is polar and the array is treated as linear.
+
+What it means
+This width is passed to `impolgrid` for linear-array sector-style reconstruction.
+
+How it affects the result
+- A wider angle covers more lateral space in a fan but spreads pixels over a larger sector.
+- A narrower angle zooms the sector and can place more samples into a smaller angular field.
+
+Practical notes
+- This is mainly relevant in polar grid mode for linear or phased-style arrays.

@@ -1,0 +1,15 @@
+Title: Units Reference
+Section: Scenario
+Control type: setting
+
+Summary: A reminder of the units used throughout the GUI.
+
+What it means
+The controls accept millimeters, megahertz, microseconds, and meters per second where indicated. The backend converts these values to SI units before passing them to PyMUST.
+
+How it affects the result
+- Using the wrong unit scale can dramatically change focusing depth, pitch, PRF interpretation, or Doppler velocity.
+- Remember that imported scatterer files also use millimeters for position and millimeters per second for optional velocities in this app.
+
+Practical notes
+- When values look physically unreasonable, the first thing to check is whether the intended units match the control label.

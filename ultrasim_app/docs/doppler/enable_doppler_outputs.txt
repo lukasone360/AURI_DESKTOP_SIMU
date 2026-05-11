@@ -1,0 +1,15 @@
+Title: Enable Doppler outputs
+Section: Doppler / Spectral
+Control type: setting
+
+Summary: Turns on the Doppler-specific output stages.
+
+What it means
+With Doppler enabled and repetitions greater than one, the app keeps the repeated beamformed IQ stack and computes color Doppler, gate extraction, and a spectral view.
+
+How it affects the result
+- If disabled, the app behaves like a single-image simulator even if repetitions are greater than one.
+- If enabled without enough repetitions, the available Doppler outputs may still be limited or empty.
+
+Practical notes
+- For meaningful Doppler results, pair this with an appropriate PRF, repetition count, and moving scatterer phantom.

@@ -1,0 +1,20 @@
+Title: F-number
+Section: Reconstruction
+Control type: setting
+
+Summary: Chooses how the receive aperture is selected during DAS beamforming.
+
+What it means
+In the app this maps to `param.fnumber` before calling `pymust.dasmtx`.
+
+Options in this app
+- `auto`: let PyMUST estimate an effective receive f-number from element directivity.
+- `full`: use the full receive aperture (`param.fnumber = 0`).
+- `explicit`: use the numeric value entered in F-number value.
+
+How it affects the result
+- A smaller effective f-number uses a wider receive aperture, which can sharpen lateral detail but increase sidelobes or clutter sensitivity.
+- A larger effective f-number uses a narrower aperture, which is often smoother and more tolerant but reduces lateral resolution.
+
+Practical notes
+- Auto mode is usually the best baseline if you want PyMUST to choose a physically informed receive aperture.

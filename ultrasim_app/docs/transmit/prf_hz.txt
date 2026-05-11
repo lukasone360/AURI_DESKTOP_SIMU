@@ -1,0 +1,15 @@
+Title: PRF (Hz)
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Sets the pulse repetition frequency for repeated transmit events.
+
+What it means
+PRF controls the slow-time sampling of motion. It is written into the PyMUST parameter object and is later used in Doppler velocity scaling.
+
+How it affects the result
+- Higher PRF raises the Doppler Nyquist limit and reduces aliasing risk for faster flow, but shortens the time between repetitions.
+- Lower PRF is more sensitive to slow motion over time but makes aliasing happen sooner for faster targets.
+
+Practical notes
+- PRF matters most when repetitions are greater than one and Doppler outputs are enabled.

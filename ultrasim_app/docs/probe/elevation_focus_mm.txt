@@ -1,0 +1,15 @@
+Title: Elev. focus (mm)
+Section: Probe
+Control type: setting
+
+Summary: Sets the elevational focus distance of the element model.
+
+What it means
+This corresponds to the probe's focus in the out-of-plane direction, which PyMUST uses when elevation is modeled.
+
+How it affects the result
+- Changing this can alter pressure-field and receive behavior indirectly through the element model.
+- In the 2-D image display the effect is more subtle than changing the lateral focusing law, but it is still part of the simulated probe physics.
+
+Practical notes
+- Keep this close to a plausible value for the probe concept unless you are deliberately studying elevational sensitivity.

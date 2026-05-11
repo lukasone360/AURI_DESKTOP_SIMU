@@ -1,0 +1,15 @@
+Title: Circular tilt
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Sets the steering direction of a circular or diverging wave in degrees.
+
+What it means
+It rotates the center of the emitted sector-like wavefront.
+
+How it affects the result
+- Changing this value points the circular-wave sector toward different parts of the field of view.
+- Combined with Circular width, it defines what region the diverging wave covers.
+
+Practical notes
+- This matters mainly when Mode is `circular`.

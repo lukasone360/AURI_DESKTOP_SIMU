@@ -1,0 +1,15 @@
+Title: z max (mm)
+Section: Image / Pressure Grid
+Control type: setting
+
+Summary: Sets the deepest boundary of the reconstruction grid.
+
+What it means
+This is the maximum depth reconstructed in Cartesian mode and the depth limit used in polar grid generation.
+
+How it affects the result
+- Deeper limits let you inspect penetration and deep focusing behavior, but increase the image and pressure-field workload.
+- If z max is too shallow, deep scatterers and deep flow regions will not appear in the output.
+
+Practical notes
+- Set this deep enough to cover the scatterer region and the structures you want to evaluate.

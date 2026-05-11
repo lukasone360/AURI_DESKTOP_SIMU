@@ -1,0 +1,15 @@
+Title: dB threshold
+Section: Advanced PyMUST Options
+Control type: setting
+
+Summary: Sets the cutoff used when deciding which transmit-spectrum components are significant enough to include.
+
+What it means
+The app passes this to PyMUST as `OPTIONS.dBThresh` for `simus` and `pfield`.
+
+How it affects the result
+- A more negative threshold keeps weaker frequency components, which can improve fidelity but increases compute cost.
+- A less negative threshold discards more of the weak spectrum and is faster, but can oversimplify the pulse or field.
+
+Practical notes
+- Use stricter thresholds when you care about field detail or wideband effects more than speed.

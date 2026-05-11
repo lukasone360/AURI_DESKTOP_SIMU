@@ -1,0 +1,17 @@
+Section: Reconstruction
+
+Controls that define delay-and-sum beamforming and image post-processing behavior.
+
+Files in this section
+- interpolation.txt: Chooses the interpolation kernel used when building the DAS matrix.
+- dynamic_range_db.txt: Sets the log-compression dynamic range used for the displayed B-mode image.
+- f_number.txt: Chooses how the receive aperture is selected during DAS beamforming.
+- f_number_value.txt: Sets the numeric receive f-number when F-number mode is `explicit`.
+- rx_angle_deg.txt: Sets the receive angle used by PyMUST's beamforming model.
+- use_virtual_source_in_das.txt: Switches DAS beamforming to PyMUST's virtual-source transmit-distance model.
+- apply_tgc.txt: Applies time-gain compensation to the RF data before IQ demodulation.
+- compute_pressure_field.txt: Enables a transmit pressure-field calculation on the image grid.
+- quick_pressure_field.txt: Uses PyMUST's faster, lower-fidelity pressure-field approximation.
+
+Reading tip
+- Start with the file that matches the control label you are changing, then compare neighboring controls in the same section if a result still looks confusing.

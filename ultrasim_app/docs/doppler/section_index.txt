@@ -1,0 +1,19 @@
+Section: Doppler / Spectral
+
+Controls that build the slow-time ensemble and post-process it into color Doppler and a spectral gate output.
+
+Files in this section
+- enable_doppler_outputs.txt: Turns on the Doppler-specific output stages.
+- wall_filter.txt: Chooses the clutter-suppression method applied to the beamformed slow-time IQ stack.
+- filter_order.txt: Sets the aggressiveness parameter of the selected wall filter.
+- spatial_average_x.txt: Sets the lateral averaging window used inside PyMUST's autocorrelation Doppler estimator.
+- spatial_average_z.txt: Sets the depth averaging window used in the autocorrelation Doppler estimator.
+- lag.txt: Sets the slow-time lag used by the autocorrelation Doppler estimator.
+- gate_radius_mm.txt: Sets the radius of the spectral Doppler sample volume.
+- gate_x_mm.txt: Sets the lateral center of the spectral Doppler gate.
+- gate_z_mm.txt: Sets the depth center of the spectral Doppler gate.
+- spectral_window.txt: Sets the spectrogram window length in slow-time samples.
+- spectral_overlap.txt: Sets the overlap between consecutive spectrogram windows.
+
+Reading tip
+- Start with the file that matches the control label you are changing, then compare neighboring controls in the same section if a result still looks confusing.

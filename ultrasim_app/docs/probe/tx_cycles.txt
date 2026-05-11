@@ -1,0 +1,15 @@
+Title: TX cycles
+Section: Probe
+Control type: setting
+
+Summary: Sets the approximate pulse length in wavelengths.
+
+What it means
+PyMUST uses this to build the transmitted pulse duration. In simple terms, it controls how many oscillation cycles are sent per transmit event.
+
+How it affects the result
+- More cycles increase transmitted energy but usually make the pulse longer, which can blur axial resolution.
+- Fewer cycles shorten the pulse and can improve axial separation, but with less energy.
+
+Practical notes
+- This is a good control for trading off resolution versus energy in concept exploration.

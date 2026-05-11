@@ -1,0 +1,15 @@
+Title: Width (mm)
+Section: Scatterers
+Control type: setting
+
+Summary: Sets the lateral width of the generated preset phantom.
+
+What it means
+For random presets such as speckle, cyst, and flow-tube phantoms, this defines how wide the region of generated scatterers is.
+
+How it affects the result
+- A wider region can better fill broad fields of view and reveal edge behavior, but it usually creates more scatterers and increases computation time.
+- A narrower region concentrates reflectors near the center and can make lateral falloff harder to judge.
+
+Practical notes
+- This control affects generated presets, not imported scatterer files.

@@ -1,0 +1,15 @@
+Title: Passive imaging (no TX contribution in DAS)
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Tells DAS beamforming to ignore the transmit travel-time contribution.
+
+What it means
+This maps to `param.passive = True` during beamforming, which makes PyMUST treat the problem more like passive source localization than standard pulse-echo imaging.
+
+How it affects the result
+- Turning this on changes the delay model substantially and is usually not appropriate for normal pulse-echo B-mode imaging.
+- It can be useful for advanced experiments where the source is considered received-only rather than actively transmitted.
+
+Practical notes
+- If you are not specifically studying passive imaging assumptions, leave this off.

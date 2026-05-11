@@ -1,0 +1,15 @@
+Title: Repetitions
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Sets how many repeated firings are simulated for the same configuration.
+
+What it means
+Repeated firings create the slow-time stack required for color Doppler and spectral Doppler.
+
+How it affects the result
+- A value of one produces a single B-mode style simulation with no Doppler ensemble.
+- More repetitions improve slow-time analysis, make spectral windows possible, and increase runtime and memory usage.
+
+Practical notes
+- Color Doppler and spectral Doppler only become meaningful when repetitions are greater than one.

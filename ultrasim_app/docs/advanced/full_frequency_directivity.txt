@@ -1,0 +1,15 @@
+Title: Full-frequency directivity
+Section: Advanced PyMUST Options
+Control type: setting
+
+Summary: Tells PyMUST to model element directivity across the full frequency content instead of only around the center frequency.
+
+What it means
+This maps to `OPTIONS.FullFrequencyDirectivity = true`.
+
+How it affects the result
+- Turning it on can improve accuracy for wideband pulses, chirps, and near-field pressure studies.
+- Turning it off is faster and is often adequate for quick exploratory comparisons.
+
+Practical notes
+- If the pressure field is one of the main outcomes you are comparing, this option is worth checking in both states.

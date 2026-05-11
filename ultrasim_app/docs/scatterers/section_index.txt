@@ -1,0 +1,22 @@
+Section: Scatterers
+
+Controls that define the scattering phantom or load an external scatterer map.
+
+Files in this section
+- preset.txt: Chooses which built-in phantom generator to use when you click Generate Preset.
+- import_csv_npz.txt: Loads an external scatterer map from a CSV or NumPy archive.
+- width_mm.txt: Sets the lateral width of the generated preset phantom.
+- depth_mm.txt: Sets the axial extent of the generated preset phantom.
+- mean_distance_mm.txt: Controls the average spacing between generated scatterers in random presets.
+- seed.txt: Sets the random seed used when generating a preset phantom.
+- cyst_radius_mm.txt: Sets the size of the low-reflectivity cyst in the cyst phantom preset.
+- cyst_center_x_mm.txt: Sets the lateral location of the cyst center in the cyst phantom preset.
+- cyst_center_z_mm.txt: Sets the depth of the cyst center in the cyst phantom preset.
+- tube_radius_mm.txt: Sets the radius of the moving flow tube in the flow-tube preset.
+- tube_center_x_mm.txt: Sets the lateral location of the flow tube center in the flow-tube preset.
+- tube_center_z_mm.txt: Sets the depth of the flow tube center in the flow-tube preset.
+- peak_velocity_mm_s.txt: Sets the peak axial flow speed used inside the flow-tube preset.
+- point_depths_mm.txt: Defines the depths of the reflectors in the point-target preset.
+
+Reading tip
+- Start with the file that matches the control label you are changing, then compare neighboring controls in the same section if a result still looks confusing.

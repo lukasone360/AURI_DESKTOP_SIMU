@@ -1,0 +1,23 @@
+Title: Interpolation
+Section: Reconstruction
+Control type: setting
+
+Summary: Chooses the interpolation kernel used when building the DAS matrix.
+
+What it means
+PyMUST's `dasmtx` can use different interpolation schemes when mapping delayed samples onto the image grid.
+
+Options in this app
+- `nearest`: fastest and coarsest.
+- `linear`: default trade-off between speed and smoothness.
+- `quadratic`: higher-order interpolation with more compute.
+- `lanczos3`: 3-lobe Lanczos interpolation.
+- `5points`: 5-point least-squares parabolic interpolation.
+- `lanczos5`: 5-lobe Lanczos interpolation with the highest cost in this menu.
+
+How it affects the result
+- Higher-order methods can reduce interpolation roughness and preserve detail better, but they make the beamforming matrix denser and slower.
+- Nearest or linear interpolation is often sufficient for fast design iteration.
+
+Practical notes
+- If you are comparing algorithms fairly, keep the interpolation method fixed across runs.

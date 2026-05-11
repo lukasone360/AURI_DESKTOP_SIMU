@@ -1,0 +1,13 @@
+Section: Actions
+
+Top-level buttons that load data, save work, open the documentation, or run the simulation pipeline.
+
+Files in this section
+- run_simulation.txt: Runs the current scenario through the PyMUST backend and refreshes the result views.
+- generate_preset.txt: Builds a fresh scatterer map from the current preset controls.
+- load_scenario.txt: Loads a saved JSON scenario back into the GUI controls.
+- save_scenario.txt: Exports the current control state to a reusable JSON scenario file.
+- documentation.txt: Opens the built-in documentation browser for the app controls.
+
+Reading tip
+- Start with the file that matches the control label you are changing, then compare neighboring controls in the same section if a result still looks confusing.

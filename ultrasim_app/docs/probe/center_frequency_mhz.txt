@@ -1,0 +1,15 @@
+Title: fc (MHz)
+Section: Probe
+Control type: setting
+
+Summary: Sets the probe center frequency.
+
+What it means
+This is the main transmit / receive frequency scale used by PyMUST in pulse generation, demodulation, directivity, Doppler scaling, and beamforming assumptions.
+
+How it affects the result
+- Higher frequency can improve detail and axial resolution but usually reduces penetration and increases sensitivity to attenuation.
+- Lower frequency usually penetrates deeper more easily but with coarser spatial detail.
+
+Practical notes
+- Changing center frequency without revisiting pitch, bandwidth, PRF, and the imaging depth can produce combinations that are mathematically valid but not very realistic.

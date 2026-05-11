@@ -1,0 +1,15 @@
+Title: Dynamic range
+Section: Reconstruction
+Control type: setting
+
+Summary: Sets the log-compression dynamic range used for the displayed B-mode image.
+
+What it means
+This is passed to `pymust.bmode`, which converts beamformed IQ data into an 8-bit grayscale image.
+
+How it affects the result
+- Larger dynamic range shows more low-level background detail but can make contrast targets appear less striking.
+- Smaller dynamic range increases visual contrast and makes strong reflectors dominate more aggressively.
+
+Practical notes
+- This changes the displayed B-mode image, not the underlying RF or IQ data.

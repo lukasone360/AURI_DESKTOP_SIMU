@@ -1,0 +1,15 @@
+Title: x max (mm)
+Section: Image / Pressure Grid
+Control type: setting
+
+Summary: Sets the right boundary of the Cartesian reconstruction grid.
+
+What it means
+This defines the most positive or rightmost x-value reconstructed in Cartesian mode.
+
+How it affects the result
+- The combination of x min and x max determines the lateral field of view and pixel spacing.
+- A range that does not cover the scatterers or focus region can make the result look empty or misleading.
+
+Practical notes
+- This matters in Cartesian grid mode.

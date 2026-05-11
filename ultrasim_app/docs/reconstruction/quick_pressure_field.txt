@@ -1,0 +1,15 @@
+Title: Quick pressure field
+Section: Reconstruction
+Control type: setting
+
+Summary: Uses PyMUST's faster, lower-fidelity pressure-field approximation.
+
+What it means
+In quick mode, PyMUST internally relaxes several field options, including threshold, element splitting, directivity detail, and frequency-step behavior.
+
+How it affects the result
+- This gives much faster pressure previews, which is useful when you are iterating on geometry interactively.
+- The result is less faithful than a full pressure-field calculation, especially close to the probe or in cases where field detail matters.
+
+Practical notes
+- Use quick mode for exploration and turn it off when you want a more trustworthy field comparison.

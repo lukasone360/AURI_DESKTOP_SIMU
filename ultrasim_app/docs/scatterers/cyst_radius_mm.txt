@@ -1,0 +1,15 @@
+Title: Cyst radius
+Section: Scatterers
+Control type: setting
+
+Summary: Sets the size of the low-reflectivity cyst in the cyst phantom preset.
+
+What it means
+Inside the cyst region the preset greatly reduces reflector amplitude, creating an anechoic or hypoechoic target against a speckle background.
+
+How it affects the result
+- A larger cyst is easier to see and better for testing contrast performance.
+- A smaller cyst is more demanding and can reveal whether changes improve contrast detectability or simply sharpen edges elsewhere.
+
+Practical notes
+- This control matters only when the preset is `cyst_phantom`.

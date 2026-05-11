@@ -1,0 +1,15 @@
+Title: Chirp sweep
+Section: Probe
+Control type: setting
+
+Summary: Sets the total frequency sweep of a linear chirp transmit pulse.
+
+What it means
+A value above zero tells PyMUST to model the transmit pulse as a linear chirp centered on `fc`, with the given total sweep width.
+
+How it affects the result
+- Larger sweeps spread the pulse spectrum and change both the field and received RF signal characteristics.
+- A zero value disables chirp behavior and uses the simpler windowed-sine pulse model.
+
+Practical notes
+- The app does not expose matched pulse compression separately, so long chirps can change the signal character without automatically restoring axial sharpness afterwards.

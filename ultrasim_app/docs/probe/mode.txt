@@ -1,0 +1,19 @@
+Title: Mode
+Section: Probe
+Control type: setting
+
+Summary: Chooses whether the probe comes from a built-in PyMUST definition or a custom layout.
+
+What it means
+Built-in mode starts from a named PyMUST probe model. Custom mode uses manual element positions with the editable probe properties shown in the form.
+
+Options in this app
+- `builtin`: start from a known PyMUST probe via `getparam(...)`.
+- `custom`: use the editable geometry values and optional manual element coordinates.
+
+How it affects the result
+- Built-in mode is the safest way to start because the geometry and defaults come from an existing probe definition.
+- Custom mode is the right choice when you want to test new element layouts or concept probes before hardware exists.
+
+Practical notes
+- For highly unusual geometries, treat the results as exploratory because PyMUST is strongest for uniform linear and convex arrays.

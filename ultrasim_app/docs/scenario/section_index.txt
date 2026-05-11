@@ -1,0 +1,10 @@
+Section: Scenario
+
+Basic scenario identity and unit conventions for the simulation workspace.
+
+Files in this section
+- title.txt: A human-readable name for the current scenario.
+- units_reference.txt: A reminder of the units used throughout the GUI.
+
+Reading tip
+- Start with the file that matches the control label you are changing, then compare neighboring controls in the same section if a result still looks confusing.

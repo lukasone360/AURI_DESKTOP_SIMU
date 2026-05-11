@@ -1,0 +1,15 @@
+Title: Mean dist (mm)
+Section: Scatterers
+Control type: setting
+
+Summary: Controls the average spacing between generated scatterers in random presets.
+
+What it means
+This value is passed to the scatterer generator and acts like a density control for the random reflector cloud.
+
+How it affects the result
+- Smaller mean distance creates a denser scatterer distribution, which usually produces richer speckle but increases runtime and memory usage.
+- Larger mean distance creates fewer scatterers, which is faster but can make the phantom look unrealistically sparse.
+
+Practical notes
+- This is one of the most important controls for balancing realism against simulation speed in preset-generated phantoms.

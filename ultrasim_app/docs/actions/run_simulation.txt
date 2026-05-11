@@ -1,0 +1,16 @@
+Title: Run Simulation
+Section: Actions
+Control type: button
+
+Summary: Runs the current scenario through the PyMUST backend and refreshes the result views.
+
+What it does
+The app validates the controls, regenerates a preset scatterer map when needed, and then runs the main processing chain: `simus`, optional `tgc`, `rf2iq`, `dasmtx`, `bmode`, optional `pfield`, and optional Doppler / spectral processing.
+
+What changes when you use it
+- A successful run updates the Layout, B-mode, RF / IQ, Pressure, and Doppler tabs from the current settings.
+- A failed run keeps the previous result and shows the validation or PyMUST error message.
+
+Practical notes
+- Use this after changing any probe, transmit, reconstruction, Doppler, or advanced option.
+- Large grids, many repetitions, full-frequency directivity, and dense scatterer maps can make runs noticeably slower.

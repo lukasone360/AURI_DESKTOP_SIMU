@@ -1,0 +1,16 @@
+Title: Custom RX delays (us)
+Section: Probe
+Control type: setting
+
+Summary: Applies fixed per-element receive delays as an advanced probe setting.
+
+What it means
+This is a comma-separated list of channel delays in microseconds. When provided, the list is passed to `param.RXdelay`.
+
+How it affects the result
+- Receive delays can emulate calibration offsets or custom receive timing, but they can also defocus the beam if used carelessly.
+- Large or inconsistent values may make the resulting image look wrong even when the rest of the setup is reasonable.
+
+Practical notes
+- The list length must match the number of elements exactly.
+- Leave this empty unless you intentionally need channel-dependent receive timing.

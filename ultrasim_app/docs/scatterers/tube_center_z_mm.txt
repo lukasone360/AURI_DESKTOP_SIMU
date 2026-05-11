@@ -1,0 +1,15 @@
+Title: Tube center z
+Section: Scatterers
+Control type: setting
+
+Summary: Sets the depth of the flow tube center in the flow-tube preset.
+
+What it means
+This determines how deep the moving vessel lies in the phantom.
+
+How it affects the result
+- Tube depth changes how well the vessel aligns with the chosen focus and how much attenuation the signal experiences.
+- It also affects where you should place the spectral Doppler gate later.
+
+Practical notes
+- This control matters only when the preset is `flow_tube`.

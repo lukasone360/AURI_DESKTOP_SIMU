@@ -1,0 +1,15 @@
+Title: F-number value
+Section: Reconstruction
+Control type: setting
+
+Summary: Sets the numeric receive f-number when F-number mode is `explicit`.
+
+What it means
+F-number is depth divided by aperture size. In receive beamforming it controls how wide the active receive aperture is at a given depth.
+
+How it affects the result
+- Lower explicit values widen the receive aperture and can improve lateral sharpness at the cost of stronger sidelobes or noise sensitivity.
+- Higher explicit values narrow the aperture and usually make the image smoother but less laterally sharp.
+
+Practical notes
+- This field is only used when F-number mode is `explicit`.

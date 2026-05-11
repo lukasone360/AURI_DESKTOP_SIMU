@@ -1,0 +1,15 @@
+Title: Seed
+Section: Scatterers
+Control type: setting
+
+Summary: Sets the random seed used when generating a preset phantom.
+
+What it means
+The seed determines the exact random arrangement of generated scatterers while keeping the overall preset rules the same.
+
+How it affects the result
+- Using the same seed reproduces the same phantom, which is useful when you want to compare probe or reconstruction changes fairly.
+- Changing the seed changes the speckle realization, which can make images look different even when the system settings stay the same.
+
+Practical notes
+- Keep the seed fixed when you are trying to isolate the effect of a hardware or beamforming change.

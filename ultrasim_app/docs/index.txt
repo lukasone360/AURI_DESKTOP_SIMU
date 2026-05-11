@@ -1,0 +1,23 @@
+Auri PyMUST Ultrasound Simulator Documentation
+
+This folder contains plain-text help files for the GUI. Each documented button or setting has its own `.txt` file.
+
+How to use it
+- Open the Documentation button inside the app to browse these files without touching code.
+- Open the files directly from disk if you want a lightweight text-only reference.
+- Keep section names aligned with the GUI so operators can quickly match a control to its explanation.
+
+Sections
+- Actions: Top-level buttons that load data, save work, open the documentation, or run the simulation pipeline.
+- Scenario: Basic scenario identity and unit conventions for the simulation workspace.
+- Scatterers: Controls that define the scattering phantom or load an external scatterer map.
+- Probe: Controls that define the transducer geometry and core acoustic properties.
+- Transmit / Acquisition: Controls that define the transmit law, pulse repetition behavior, and acquisition timing.
+- Image / Pressure Grid: Controls that define where the app reconstructs the image and evaluates the pressure field.
+- Reconstruction: Controls that define delay-and-sum beamforming and image post-processing behavior.
+- Doppler / Spectral: Controls that build the slow-time ensemble and post-process it into color Doppler and a spectral gate output.
+- Advanced PyMUST Options: Low-level field and simulation options that trade fidelity, speed, and numerical detail.
+
+Notes
+- Control labels use the same wording as the GUI whenever practical.
+- These files are generated from `ultrasim_app.help_docs`, so the app can recreate them automatically if they are missing.

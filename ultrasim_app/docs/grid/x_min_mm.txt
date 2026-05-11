@@ -1,0 +1,15 @@
+Title: x min (mm)
+Section: Image / Pressure Grid
+Control type: setting
+
+Summary: Sets the left boundary of the Cartesian reconstruction grid.
+
+What it means
+This defines the most negative or leftmost x-value reconstructed in Cartesian mode.
+
+How it affects the result
+- Expanding the range includes more lateral field of view but spreads a fixed `nx` across a wider area.
+- A tighter range zooms in on the central region and can make the same `nx` feel more detailed.
+
+Practical notes
+- This matters in Cartesian grid mode.

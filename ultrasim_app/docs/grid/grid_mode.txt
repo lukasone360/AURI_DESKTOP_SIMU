@@ -1,0 +1,19 @@
+Title: Grid mode
+Section: Image / Pressure Grid
+Control type: setting
+
+Summary: Chooses the coordinate layout of the reconstruction grid.
+
+What it means
+Cartesian mode builds a standard `x`-`z` mesh. Polar mode uses PyMUST's `impolgrid`, which creates a fan-shaped ultrasound grid expressed in Cartesian coordinates.
+
+Options in this app
+- `cartesian`: a rectangular grid between the chosen x/z limits.
+- `polar`: a natural fan-type grid for phased or convex style imaging.
+
+How it affects the result
+- Cartesian grids are easier to reason about for linear-array style imaging and experimental comparisons.
+- Polar grids are often more natural for sector imaging and can better match phased or convex scanning behavior.
+
+Practical notes
+- In convex-array style use, polar width is ignored by PyMUST because the probe geometry already defines the fan.

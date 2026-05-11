@@ -1,0 +1,15 @@
+Title: t0 (us)
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Sets a receive start-time offset in microseconds.
+
+What it means
+This value becomes `param.t0` and is used by the RF-to-IQ demodulation and beamforming timing chain.
+
+How it affects the result
+- Changing t0 shifts the interpreted time origin of the received signals.
+- Incorrect offsets can make range alignment look wrong even if the rest of the setup is correct.
+
+Practical notes
+- Leave this at zero unless you intentionally need a timing offset to model acquisition delay or align external data.

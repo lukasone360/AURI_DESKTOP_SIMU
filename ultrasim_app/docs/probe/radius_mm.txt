@@ -1,0 +1,15 @@
+Title: Radius (mm)
+Section: Probe
+Control type: setting
+
+Summary: Sets probe curvature. A value of zero or below means a linear array in this app.
+
+What it means
+For built-in or simple custom concepts, radius tells PyMUST whether to treat the probe like a linear array or a convex one.
+
+How it affects the result
+- A positive radius creates a curved array interpretation and affects delay laws, image grids, and pressure-field geometry.
+- A zero value keeps the probe rectilinear, which is the expected choice for standard linear or phased-array concepts in this app.
+
+Practical notes
+- If you are using explicit custom element coordinates, leave radius at zero unless you intentionally want PyMUST's convex-array behavior on top of your layout assumptions.

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from pathlib import Path
 import queue
 import threading
 import traceback
@@ -28,6 +29,14 @@ from ultrasim_app.models import (
     SCATTERER_PRESETS,
     TRANSMIT_MODES,
     WALL_FILTER_METHODS,
+)
+from ultrasim_app.help_docs import (
+    DOCS_ROOT,
+    HELP_SECTIONS,
+    ensure_help_docs,
+    get_doc_path,
+    get_root_index_path,
+    get_section_index_path,
 )
 
 
@@ -79,6 +88,112 @@ class PlotPanel(ttk.Frame):
         self.canvas.draw_idle()
 
 
+class DocumentationBrowser(tk.Toplevel):
+    def __init__(self, master: "UltrasimApp") -> None:
+        super().__init__(master)
+        self.title("Simulator Documentation")
+        self.geometry("1180x760")
+        self.minsize(900, 580)
+        self._node_paths: dict[str, Path] = {}
+        self._path_var = tk.StringVar(value=str(get_root_index_path()))
+        self._build_ui()
+        self._populate_tree()
+        self.show_node("overview")
+
+    def _build_ui(self) -> None:
+        header = ttk.Frame(self)
+        header.pack(fill=tk.X, padx=12, pady=(12, 6))
+        ttk.Label(
+            header,
+            text="Control Documentation",
+            font=("Segoe UI", 13, "bold"),
+        ).pack(anchor="w")
+        ttk.Label(
+            header,
+            text=(
+                "Every documented control has a matching text file under the app docs folder. "
+                "Choose a section or control to read what it means and how it affects results."
+            ),
+            wraplength=1080,
+        ).pack(anchor="w", pady=(4, 6))
+        ttk.Label(
+            header,
+            textvariable=self._path_var,
+            foreground="#555555",
+            wraplength=1080,
+        ).pack(anchor="w")
+
+        pane = ttk.PanedWindow(self, orient=tk.HORIZONTAL)
+        pane.pack(fill=tk.BOTH, expand=True, padx=12, pady=(0, 12))
+
+        nav_frame = ttk.Frame(pane)
+        nav_frame.columnconfigure(0, weight=1)
+        nav_frame.rowconfigure(0, weight=1)
+        self.tree = ttk.Treeview(nav_frame, show="tree", selectmode="browse")
+        nav_scroll = ttk.Scrollbar(nav_frame, orient="vertical", command=self.tree.yview)
+        self.tree.configure(yscrollcommand=nav_scroll.set)
+        self.tree.grid(row=0, column=0, sticky="nsew")
+        nav_scroll.grid(row=0, column=1, sticky="ns")
+        self.tree.bind("<<TreeviewSelect>>", self._on_tree_select)
+        pane.add(nav_frame, weight=1)
+
+        text_frame = ttk.Frame(pane)
+        text_frame.columnconfigure(0, weight=1)
+        text_frame.rowconfigure(0, weight=1)
+        self.text = tk.Text(
+            text_frame,
+            wrap="word",
+            font=("Segoe UI", 10),
+            padx=12,
+            pady=12,
+            relief=tk.FLAT,
+        )
+        text_scroll = ttk.Scrollbar(text_frame, orient="vertical", command=self.text.yview)
+        self.text.configure(yscrollcommand=text_scroll.set, state=tk.DISABLED)
+        self.text.grid(row=0, column=0, sticky="nsew")
+        text_scroll.grid(row=0, column=1, sticky="ns")
+        pane.add(text_frame, weight=3)
+
+    def _populate_tree(self) -> None:
+        self.tree.delete(*self.tree.get_children())
+        self._node_paths.clear()
+        self.tree.insert("", "end", iid="overview", text="Overview", open=True)
+        self._node_paths["overview"] = get_root_index_path()
+        for section in HELP_SECTIONS:
+            section_node = f"section:{section.section_id}"
+            self.tree.insert("", "end", iid=section_node, text=section.title, open=False)
+            self._node_paths[section_node] = get_section_index_path(section.section_id)
+            for entry in section.entries:
+                entry_node = f"entry:{entry.key}"
+                self.tree.insert(section_node, "end", iid=entry_node, text=entry.title)
+                self._node_paths[entry_node] = get_doc_path(entry.key)
+
+    def _on_tree_select(self, _event: object) -> None:
+        selection = self.tree.selection()
+        if selection:
+            self._show_path(selection[0])
+
+    def _show_path(self, node_id: str) -> None:
+        path = self._node_paths[node_id]
+        self._path_var.set(str(path))
+        text = path.read_text(encoding="utf-8")
+        self.text.configure(state=tk.NORMAL)
+        self.text.delete("1.0", tk.END)
+        self.text.insert("1.0", text)
+        self.text.configure(state=tk.DISABLED)
+        self.text.yview_moveto(0.0)
+
+    def show_node(self, node_id: str) -> None:
+        parent = self.tree.parent(node_id)
+        while parent:
+            self.tree.item(parent, open=True)
+            parent = self.tree.parent(parent)
+        self.tree.selection_set(node_id)
+        self.tree.focus(node_id)
+        self.tree.see(node_id)
+        self._show_path(node_id)
+
+
 class UltrasimApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
@@ -89,9 +204,11 @@ class UltrasimApp(tk.Tk):
 
         self.worker_queue: queue.Queue[tuple[str, object]] = queue.Queue()
         self.current_result = None
+        self.documentation_window: DocumentationBrowser | None = None
         self.scenario = AppScenario()
         create_scatterer_map(self.scenario)
         self.vars: dict[str, tk.Variable] = {}
+        ensure_help_docs()
 
         self._build_variables()
         self._build_ui()
@@ -236,6 +353,9 @@ class UltrasimApp(tk.Tk):
             side=tk.LEFT, padx=(8, 0)
         )
         ttk.Button(button_row, text="Save Scenario", command=self.save_scenario_file).pack(
+            side=tk.LEFT, padx=(8, 0)
+        )
+        ttk.Button(button_row, text="Documentation", command=self.open_documentation).pack(
             side=tk.LEFT, padx=(8, 0)
         )
         ttk.Label(
@@ -819,6 +939,14 @@ class UltrasimApp(tk.Tk):
             self.render_layout_only()
         except Exception as exc:
             self._show_error("Load scenario", exc)
+
+    def open_documentation(self) -> None:
+        ensure_help_docs()
+        if self.documentation_window is None or not self.documentation_window.winfo_exists():
+            self.documentation_window = DocumentationBrowser(self)
+        else:
+            self.documentation_window.lift()
+            self.documentation_window.focus_force()
 
     def run_simulation_async(self) -> None:
         try:

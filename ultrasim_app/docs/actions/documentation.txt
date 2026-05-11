@@ -1,0 +1,16 @@
+Title: Documentation
+Section: Actions
+Control type: button
+
+Summary: Opens the built-in documentation browser for the app controls.
+
+What it does
+The browser reads plain `.txt` files from the app's `ultrasim_app/docs` folder. Every documented control in the GUI has its own text file, grouped by section.
+
+What changes when you use it
+- You can browse explanations without leaving the simulator or opening code.
+- The same text files can also be read directly from disk if you want to review them outside the app.
+
+Practical notes
+- The section entries in the browser match the GUI sections and control labels as closely as possible.
+- If documentation files are missing, the app recreates them automatically from the built-in help catalog.

@@ -1,0 +1,15 @@
+Title: Width (mm)
+Section: Probe
+Control type: setting
+
+Summary: Sets the active width of each element.
+
+What it means
+Element width affects directivity, near-field behavior, and the automatically estimated receive f-number when that mode is enabled.
+
+How it affects the result
+- Wider elements typically narrow the element directivity and can change how auto f-number behaves.
+- Narrower elements usually broaden directivity but may lower per-element acoustic power in a real system.
+
+Practical notes
+- If you are using a pitch-and-kerf style design, width is usually close to `pitch - kerf`.

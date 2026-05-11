@@ -1,0 +1,15 @@
+Title: Cyst center x
+Section: Scatterers
+Control type: setting
+
+Summary: Sets the lateral location of the cyst center in the cyst phantom preset.
+
+What it means
+This moves the cyst left or right relative to the probe centerline.
+
+How it affects the result
+- Moving the cyst off-axis is useful for checking how image quality changes away from the center beam.
+- Centering the cyst makes it easier to compare axial and lateral contrast under nominal focusing conditions.
+
+Practical notes
+- This control matters only when the preset is `cyst_phantom`.

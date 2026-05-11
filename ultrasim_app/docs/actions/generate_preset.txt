@@ -1,0 +1,16 @@
+Title: Generate Preset
+Section: Actions
+Control type: button
+
+Summary: Builds a fresh scatterer map from the current preset controls.
+
+What it does
+This uses the current Scatterers section values to regenerate a synthetic phantom, such as point targets, a speckle box, a cyst phantom, a flow tube, or the moving-pair Doppler demo.
+
+What changes when you use it
+- The scatterer map changes immediately, so the layout preview and the next simulation run use the new phantom.
+- If you previously imported a CSV or NPZ file, generating a preset replaces that imported map in memory.
+
+Practical notes
+- Use the same seed to reproduce the same random preset again.
+- Generate Preset does not run beamforming by itself; use Run Simulation afterwards to see image results.

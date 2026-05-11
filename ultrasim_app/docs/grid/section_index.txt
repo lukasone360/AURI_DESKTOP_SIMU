@@ -1,0 +1,16 @@
+Section: Image / Pressure Grid
+
+Controls that define where the app reconstructs the image and evaluates the pressure field.
+
+Files in this section
+- grid_mode.txt: Chooses the coordinate layout of the reconstruction grid.
+- polar_width_deg.txt: Sets the angular width of a polar grid when the grid mode is polar and the array is treated as linear.
+- nx.txt: Sets the number of image samples across the lateral or angular dimension.
+- nz.txt: Sets the number of image samples in depth.
+- x_min_mm.txt: Sets the left boundary of the Cartesian reconstruction grid.
+- x_max_mm.txt: Sets the right boundary of the Cartesian reconstruction grid.
+- z_min_mm.txt: Sets the shallow boundary of the Cartesian reconstruction grid.
+- z_max_mm.txt: Sets the deepest boundary of the reconstruction grid.
+
+Reading tip
+- Start with the file that matches the control label you are changing, then compare neighboring controls in the same section if a result still looks confusing.

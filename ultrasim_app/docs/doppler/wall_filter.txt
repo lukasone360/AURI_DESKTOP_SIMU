@@ -1,0 +1,21 @@
+Title: Wall filter
+Section: Doppler / Spectral
+Control type: setting
+
+Summary: Chooses the clutter-suppression method applied to the beamformed slow-time IQ stack.
+
+What it means
+Wall filters aim to remove strong stationary or slowly varying tissue-like clutter before velocity estimation.
+
+Options in this app
+- `none`: no wall filtering.
+- `poly`: polynomial trend removal across slow time.
+- `dct`: suppress low slow-time frequency components with a DCT-based filter.
+- `svd`: suppress dominant low-rank clutter modes with singular-value decomposition.
+
+How it affects the result
+- More aggressive clutter suppression can reveal flow more clearly, but it can also erase slow flow that looks too clutter-like.
+- The best method depends on whether the slow-time contamination is more trend-like, low-frequency, or strongly coherent.
+
+Practical notes
+- Keep the same wall filter when you are comparing probe concepts for Doppler performance so the post-processing does not move the goalposts.

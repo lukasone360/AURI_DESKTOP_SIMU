@@ -1,0 +1,16 @@
+Title: Custom apodization values
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Defines an explicit transmit weight for each element when Apodization is set to `custom`.
+
+What it means
+Enter a comma-separated list of one weight per element. These values directly become the transmit apodization vector.
+
+How it affects the result
+- Custom weights let you test sparse firing, asymmetric excitation, aperture shading, or design-specific element usage.
+- Values near zero suppress element contribution, while larger values emphasize it relative to the rest of the aperture.
+
+Practical notes
+- The list length must match the number of elements exactly.
+- This field is only used when Apodization is set to `custom`.

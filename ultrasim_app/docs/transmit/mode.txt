@@ -1,0 +1,20 @@
+Title: Mode
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Chooses the transmit wavefront style.
+
+What it means
+This determines how the app computes transmit delays before calling PyMUST. In built-in probes it maps directly to `txdelay`; for custom probes it uses an equivalent internal delay calculation.
+
+Options in this app
+- `focused`: focus toward a point using Focus x and Focus z.
+- `plane`: create a tilted plane wave using Plane tilt.
+- `circular`: create a sector-like circular or diverging wave using Circular tilt and Circular width.
+
+How it affects the result
+- Focused transmit is usually best for conventional image sharpness at one region.
+- Plane and circular waves are useful for wide coverage, synthetic aperture studies, or Doppler / compounding-style experiments.
+
+Practical notes
+- Circular wave mode is most natural for linear or phased concepts and should be used thoughtfully for unusual custom geometries.

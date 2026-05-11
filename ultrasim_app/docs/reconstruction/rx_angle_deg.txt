@@ -1,0 +1,15 @@
+Title: RX angle
+Section: Reconstruction
+Control type: setting
+
+Summary: Sets the receive angle used by PyMUST's beamforming model.
+
+What it means
+PyMUST exposes this as `param.RXangle`, mainly for vector-Doppler style receive-angle experimentation.
+
+How it affects the result
+- Changing the receive angle alters the assumed receive direction and can change both image behavior and Doppler interpretation.
+- Using a nonzero value when you are not intentionally studying angled receive behavior can make comparisons harder to interpret.
+
+Practical notes
+- Leave this at zero for standard pulse-echo imaging unless you are deliberately exploring receive-angle effects.

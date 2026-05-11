@@ -1,0 +1,15 @@
+Title: Depth (mm)
+Section: Scatterers
+Control type: setting
+
+Summary: Sets the axial extent of the generated preset phantom.
+
+What it means
+This defines how deep the randomly generated preset region extends beneath the probe for presets that fill an area with scatterers.
+
+How it affects the result
+- Greater depth increases the simulated propagation path and can expose attenuation, focusing, and pressure-field behavior deeper in the image.
+- Shallower phantoms run faster and keep the reflector cloud close to the aperture.
+
+Practical notes
+- Make sure the image grid's z-range is large enough to actually include the generated region.

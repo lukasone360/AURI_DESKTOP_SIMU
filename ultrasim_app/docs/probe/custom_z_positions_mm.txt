@@ -1,0 +1,15 @@
+Title: Custom z positions (mm)
+Section: Probe
+Control type: setting
+
+Summary: Defines explicit axial coordinates for each element in custom mode.
+
+What it means
+Enter a comma-separated list of z-positions in millimeters. This is how you move elements off a perfectly flat aperture.
+
+How it affects the result
+- Nonzero z-values can approximate curved or stepped apertures and change transmit / receive path lengths.
+- If the list is empty or mismatched, the app fills missing values with zeros.
+
+Practical notes
+- Keep the x and z lists the same length so each element has a clear position.

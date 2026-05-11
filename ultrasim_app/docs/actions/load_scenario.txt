@@ -1,0 +1,16 @@
+Title: Load Scenario
+Section: Actions
+Control type: button
+
+Summary: Loads a saved JSON scenario back into the GUI controls.
+
+What it does
+A scenario file stores the app settings, including scatterer preset parameters, imported scatterer arrays, probe settings, transmit settings, grid settings, reconstruction settings, Doppler settings, and advanced options.
+
+What changes when you use it
+- The current controls are replaced by the contents of the selected JSON file.
+- The layout preview is refreshed so you can inspect the loaded probe and scatterers before running the simulation again.
+
+Practical notes
+- Loading a scenario does not automatically rerun PyMUST; use Run Simulation to regenerate outputs.
+- Use this to compare design variants or return to a known setup later.

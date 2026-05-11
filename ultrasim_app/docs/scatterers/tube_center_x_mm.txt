@@ -1,0 +1,15 @@
+Title: Tube center x
+Section: Scatterers
+Control type: setting
+
+Summary: Sets the lateral location of the flow tube center in the flow-tube preset.
+
+What it means
+This shifts the vessel left or right relative to the aperture center.
+
+How it affects the result
+- Off-axis tube placement helps test how color flow and spectral sampling behave away from the nominal beam center.
+- Centered placement is easier to analyze and is usually a better starting point when adjusting PRF or wall filters.
+
+Practical notes
+- This control matters only when the preset is `flow_tube`.

@@ -1,0 +1,20 @@
+Section: Transmit / Acquisition
+
+Controls that define the transmit law, pulse repetition behavior, and acquisition timing.
+
+Files in this section
+- mode.txt: Chooses the transmit wavefront style.
+- apodization.txt: Chooses the transmit weighting across the active elements.
+- focus_x_mm.txt: Sets the lateral coordinate of the focal point for focused transmit.
+- focus_z_mm.txt: Sets the depth of the focal point for focused transmit.
+- plane_tilt_deg.txt: Sets the steering angle of a plane wave in degrees.
+- circular_tilt_deg.txt: Sets the steering direction of a circular or diverging wave in degrees.
+- circular_width_deg.txt: Sets the angular width of a circular or diverging wave in degrees.
+- prf_hz.txt: Sets the pulse repetition frequency for repeated transmit events.
+- repetitions.txt: Sets how many repeated firings are simulated for the same configuration.
+- t0_us.txt: Sets a receive start-time offset in microseconds.
+- passive_imaging.txt: Tells DAS beamforming to ignore the transmit travel-time contribution.
+- custom_apodization_values.txt: Defines an explicit transmit weight for each element when Apodization is set to `custom`.
+
+Reading tip
+- Start with the file that matches the control label you are changing, then compare neighboring controls in the same section if a result still looks confusing.

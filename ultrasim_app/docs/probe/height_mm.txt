@@ -1,0 +1,15 @@
+Title: Height (mm)
+Section: Probe
+Control type: setting
+
+Summary: Sets the element height in the elevational direction.
+
+What it means
+This is part of the 3-D transducer description used by PyMUST's field model, even when the main image is displayed as a 2-D slice.
+
+How it affects the result
+- Changing height affects the elevational directivity assumptions and can alter pressure-field behavior.
+- Its effect is usually less obvious than pitch or frequency in the 2-D viewer, but it still matters to the underlying model.
+
+Practical notes
+- For purely conceptual 2-D experiments, keep height realistic but do not expect it to dominate the visible B-mode result.

@@ -1,0 +1,16 @@
+Title: Elements
+Section: Probe
+Control type: setting
+
+Summary: Sets the number of piezoelectric elements in the probe model.
+
+What it means
+This controls how many transmit / receive channels the simulated array has. In custom mode it also affects how many positions and apodization values are expected.
+
+How it affects the result
+- More elements can support a larger aperture and finer beam control, but increase data size and compute time.
+- Fewer elements simplify the system and may widen the beam or reduce focusing flexibility.
+
+Practical notes
+- If you use custom positions or custom apodization, make sure their list lengths match the number of elements.
+- In built-in mode, keeping the vendor-like element count is usually the most physically consistent starting point.

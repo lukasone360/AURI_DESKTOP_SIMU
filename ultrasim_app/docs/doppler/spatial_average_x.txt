@@ -1,0 +1,15 @@
+Title: Spatial avg X
+Section: Doppler / Spectral
+Control type: setting
+
+Summary: Sets the lateral averaging window used inside PyMUST's autocorrelation Doppler estimator.
+
+What it means
+The estimator can average Doppler information over a neighborhood. This value sets the x-size of that neighborhood.
+
+How it affects the result
+- Larger averaging windows reduce Doppler noise and variance but blur lateral detail.
+- Smaller windows preserve local detail better but produce noisier velocity estimates.
+
+Practical notes
+- Use small windows for fine vessels and larger ones for stable overview maps.

@@ -1,0 +1,15 @@
+Title: Freq. step scale
+Section: Advanced PyMUST Options
+Control type: setting
+
+Summary: Scales the frequency-step spacing used in the field and RF simulation.
+
+What it means
+This value becomes `OPTIONS.FrequencyStep`. PyMUST's own SIMUS notes recommend not changing it casually, because it affects numerical sampling in frequency.
+
+How it affects the result
+- Values above one are faster but can introduce aliasing or loss of fidelity.
+- Values below one use finer frequency sampling and can be more conservative, but they increase runtime.
+
+Practical notes
+- Leave this at 1.0 unless you are intentionally exploring the speed-versus-fidelity trade-off.

@@ -1,0 +1,16 @@
+Title: Save Scenario
+Section: Actions
+Control type: button
+
+Summary: Exports the current control state to a reusable JSON scenario file.
+
+What it does
+The saved file is a snapshot of the GUI configuration, not just a screenshot. It can be reloaded later to reproduce the same settings or share them with someone else using the same app.
+
+What changes when you use it
+- Saving preserves the current settings even if you later change presets, probe geometry, or beamforming parameters.
+- Saved scenarios help make before-and-after comparisons more disciplined when you are testing value in a design idea.
+
+Practical notes
+- Use clear file names so you can tell probe and beamforming experiments apart later.
+- Saving a scenario does not save rendered images separately; it saves the configuration that can regenerate them.

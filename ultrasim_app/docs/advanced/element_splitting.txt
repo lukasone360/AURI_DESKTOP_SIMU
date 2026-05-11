@@ -1,0 +1,15 @@
+Title: Element splitting
+Section: Advanced PyMUST Options
+Control type: setting
+
+Summary: Controls how many subelements PyMUST uses when splitting each transducer element.
+
+What it means
+PyMUST can split each physical element into smaller segments so the far-field model better approximates the real radiating surface.
+
+How it affects the result
+- More splitting can improve field accuracy, especially for wider elements or near-field studies, but it makes simulation slower.
+- Less splitting is faster but may smooth over geometric detail in the element radiation model.
+
+Practical notes
+- A value of zero lets PyMUST choose automatically; positive integers force an explicit split count.

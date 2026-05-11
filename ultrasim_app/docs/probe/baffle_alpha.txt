@@ -1,0 +1,15 @@
+Title: Baffle alpha
+Section: Probe
+Control type: setting
+
+Summary: Sets the scalar baffle parameter used when Baffle mode is `alpha`.
+
+What it means
+This value acts like a medium-to-baffle impedance ratio in PyMUST's generalized baffle model.
+
+How it affects the result
+- Different alpha values change the obliquity factor and therefore the element directivity behavior.
+- The effect is subtle in some image views but can matter when pressure-field shape is part of the comparison.
+
+Practical notes
+- This value is ignored unless Baffle is set to `alpha`.

@@ -1,0 +1,15 @@
+Title: Filter order
+Section: Doppler / Spectral
+Control type: setting
+
+Summary: Sets the aggressiveness parameter of the selected wall filter.
+
+What it means
+The exact interpretation depends on the chosen filter: polynomial order for `poly`, the number of low components removed for `dct`, and the number of dominant singular modes removed for `svd`.
+
+How it affects the result
+- Higher values usually remove more stationary clutter, but can also wipe out slower or weaker flow signals.
+- Lower values preserve more motion information, but may leave strong clutter behind.
+
+Practical notes
+- If you are unsure, start with a small order and increase only when clutter clearly dominates the output.

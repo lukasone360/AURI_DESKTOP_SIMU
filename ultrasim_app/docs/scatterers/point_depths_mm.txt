@@ -1,0 +1,16 @@
+Title: Point depths
+Section: Scatterers
+Control type: setting
+
+Summary: Defines the depths of the reflectors in the point-target preset.
+
+What it means
+Enter a comma-separated list of depths in millimeters. The preset creates one bright target at each listed depth on the centerline.
+
+How it affects the result
+- Point targets are useful for checking axial resolution, lateral spread, and focusing behavior at specific depths.
+- A wider spread of depths helps show how image quality changes from shallow to deep regions.
+
+Practical notes
+- This control matters only when the preset is `point_targets`.
+- Keep the values inside the image grid so the targets are visible in the final B-mode image.

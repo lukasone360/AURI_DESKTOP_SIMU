@@ -1,0 +1,20 @@
+Title: Baffle
+Section: Probe
+Control type: setting
+
+Summary: Chooses the baffle model used in the element directivity calculation.
+
+What it means
+PyMUST supports soft, rigid, or impedance-ratio based baffle behavior. This changes the obliquity factor that contributes to element radiation.
+
+Options in this app
+- `soft`: the default soft-baffle assumption.
+- `rigid`: a rigid-baffle assumption.
+- `alpha`: use the numeric impedance-ratio style value in Baffle alpha.
+
+How it affects the result
+- Changing baffle mode mostly affects the simulated field and directivity rather than the layout geometry itself.
+- The effect is usually stronger when you are inspecting pressure-field behavior or edge-angle sensitivity.
+
+Practical notes
+- For general exploration, `soft` is a sensible default.

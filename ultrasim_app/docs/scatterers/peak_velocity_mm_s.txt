@@ -1,0 +1,16 @@
+Title: Peak vel (mm/s)
+Section: Scatterers
+Control type: setting
+
+Summary: Sets the peak axial flow speed used inside the flow-tube preset.
+
+What it means
+The preset uses this as the centerline velocity of a parabolic axial profile, stored as `vz` for the moving scatterers.
+
+How it affects the result
+- Higher peak velocity produces larger Doppler phase shifts and makes aliasing more likely when PRF is too low.
+- Lower peak velocity is easier to sample without aliasing but may make the Doppler map and spectrum less pronounced.
+
+Practical notes
+- This control matters only when the preset is `flow_tube`.
+- If fast flow aliases, try increasing PRF or reducing lag before changing the phantom itself.

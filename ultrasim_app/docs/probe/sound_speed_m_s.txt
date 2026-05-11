@@ -1,0 +1,15 @@
+Title: Sound speed
+Section: Probe
+Control type: setting
+
+Summary: Sets the assumed propagation speed in the medium.
+
+What it means
+This value is used in transmit delays, beamforming delays, Doppler velocity scaling, and field simulation.
+
+How it affects the result
+- If sound speed is too high or too low relative to the phantom assumption, focusing and range mapping can be biased.
+- Changing sound speed also changes the inferred wavelength, which influences several advanced model behaviors.
+
+Practical notes
+- 1540 m/s is the conventional soft-tissue default and a good baseline unless you have a reason to test mismatch effects.

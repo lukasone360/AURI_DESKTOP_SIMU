@@ -1,0 +1,15 @@
+Title: Title
+Section: Scenario
+Control type: setting
+
+Summary: A human-readable name for the current scenario.
+
+What it means
+This label is stored with the scenario and is meant to help you identify the purpose of a setup, such as a specific probe layout, transmit law, or reconstruction study.
+
+How it affects the result
+- Changing the title does not alter the physics or the output images.
+- A clear title makes saved scenarios easier to compare, revisit, and present later.
+
+Practical notes
+- Use titles that describe the experiment goal, for example the probe concept, beam type, or comparison being tested.

@@ -1,0 +1,31 @@
+Section: Probe
+
+Controls that define the transducer geometry and core acoustic properties.
+
+Files in this section
+- mode.txt: Chooses whether the probe comes from a built-in PyMUST definition or a custom layout.
+- builtin_probe.txt: Selects which named PyMUST probe model to load in built-in mode.
+- load_builtin_defaults.txt: Copies the selected built-in PyMUST probe parameters into the editable controls.
+- elements.txt: Sets the number of piezoelectric elements in the probe model.
+- center_frequency_mhz.txt: Sets the probe center frequency.
+- pitch_mm.txt: Sets the center-to-center spacing between neighboring elements.
+- element_width_mm.txt: Sets the active width of each element.
+- kerf_mm.txt: Sets the gap between neighboring elements.
+- bandwidth_percent.txt: Sets the pulse-echo fractional bandwidth used by the probe model.
+- height_mm.txt: Sets the element height in the elevational direction.
+- elevation_focus_mm.txt: Sets the elevational focus distance of the element model.
+- radius_mm.txt: Sets probe curvature. A value of zero or below means a linear array in this app.
+- sound_speed_m_s.txt: Sets the assumed propagation speed in the medium.
+- attenuation_db_cm_mhz.txt: Sets the medium attenuation coefficient in dB/cm/MHz.
+- fs_multiplier.txt: Sets the sampling frequency as a multiple of the center frequency.
+- tx_cycles.txt: Sets the approximate pulse length in wavelengths.
+- chirp_sweep_mhz.txt: Sets the total frequency sweep of a linear chirp transmit pulse.
+- baffle_mode.txt: Chooses the baffle model used in the element directivity calculation.
+- baffle_alpha.txt: Sets the scalar baffle parameter used when Baffle mode is `alpha`.
+- custom_x_positions_mm.txt: Defines explicit lateral coordinates for each element in custom mode.
+- custom_z_positions_mm.txt: Defines explicit axial coordinates for each element in custom mode.
+- custom_rx_delays_us.txt: Applies fixed per-element receive delays as an advanced probe setting.
+- populate_manual_linear_layout.txt: Fills the custom position fields with a centered linear array based on element count and pitch.
+
+Reading tip
+- Start with the file that matches the control label you are changing, then compare neighboring controls in the same section if a result still looks confusing.

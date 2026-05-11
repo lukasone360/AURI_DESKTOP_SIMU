@@ -1,0 +1,15 @@
+Title: Cyst center z
+Section: Scatterers
+Control type: setting
+
+Summary: Sets the depth of the cyst center in the cyst phantom preset.
+
+What it means
+This moves the cyst deeper or shallower beneath the probe.
+
+How it affects the result
+- Placing the cyst near the transmit focus often gives a best-case view of contrast.
+- Moving it deeper can reveal degradation from attenuation, aperture growth limits, and reconstruction choices.
+
+Practical notes
+- This control matters only when the preset is `cyst_phantom`.

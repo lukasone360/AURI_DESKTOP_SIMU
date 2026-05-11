@@ -1,0 +1,15 @@
+Title: nx
+Section: Image / Pressure Grid
+Control type: setting
+
+Summary: Sets the number of image samples across the lateral or angular dimension.
+
+What it means
+This is the horizontal resolution of the reconstruction grid.
+
+How it affects the result
+- Higher nx gives a denser image and smoother-looking lateral detail, but increases beamforming cost and memory use.
+- Lower nx is faster and lighter, but can undersample lateral structure and make images look coarse.
+
+Practical notes
+- Choose nx together with the x-range or sector width so the pixel density matches the level of detail you care about.

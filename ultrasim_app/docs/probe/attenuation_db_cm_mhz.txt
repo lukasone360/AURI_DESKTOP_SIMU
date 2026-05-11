@@ -1,0 +1,15 @@
+Title: Attenuation
+Section: Probe
+Control type: setting
+
+Summary: Sets the medium attenuation coefficient in dB/cm/MHz.
+
+What it means
+PyMUST applies a linear frequency-dependent attenuation model during field and RF simulation.
+
+How it affects the result
+- Higher attenuation reduces deep echoes more strongly and can make high-frequency designs look less penetrative.
+- Lower attenuation produces cleaner deep returns and is closer to an idealized lossless medium.
+
+Practical notes
+- A typical soft-tissue order of magnitude is around 0.5 dB/cm/MHz.

@@ -1,0 +1,17 @@
+Title: Import CSV / NPZ
+Section: Scatterers
+Control type: button
+
+Summary: Loads an external scatterer map from a CSV or NumPy archive.
+
+What it does
+The app expects required position and reflectivity data named `x`, `z`, and `rc`. Optional arrays are `y`, `vx`, `vy`, and `vz`. In this GUI, positions are interpreted in millimeters and optional velocities in millimeters per second.
+
+What changes when you use it
+- Importing replaces the current preset-generated scatterer map with the file contents.
+- Imported velocity arrays are what make custom Doppler or spectral Doppler phantoms possible without changing code.
+
+Practical notes
+- CSV files must expose headers `x`, `z`, and `rc`, with optional `y`, `vx`, `vy`, and `vz`.
+- NPZ files should store the same names as arrays.
+- After importing, use Run Simulation to propagate the new phantom through the backend.

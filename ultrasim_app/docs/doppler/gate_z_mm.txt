@@ -1,0 +1,15 @@
+Title: Gate z (mm)
+Section: Doppler / Spectral
+Control type: setting
+
+Summary: Sets the depth center of the spectral Doppler gate.
+
+What it means
+This is the z-location of the gate sample volume.
+
+How it affects the result
+- Gate depth determines which moving structure the spectrum represents.
+- If the depth is outside the vessel or moving scatterer region, the spectral output may be empty or dominated by clutter.
+
+Practical notes
+- Keep the gate depth consistent when comparing probe concepts so you are sampling the same region.

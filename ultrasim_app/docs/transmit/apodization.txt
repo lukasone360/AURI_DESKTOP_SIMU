@@ -1,0 +1,22 @@
+Title: Apodization
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Chooses the transmit weighting across the active elements.
+
+What it means
+Apodization weights reduce or emphasize different parts of the aperture. In the backend the selected preset is turned into a transmit apodization vector.
+
+Options in this app
+- `uniform`: every active element gets the same weight.
+- `hann`: smooth taper with strong edge reduction.
+- `hamming`: similar to Hann, usually slightly less aggressive.
+- `blackman`: stronger taper with lower sidelobes but more main-lobe broadening.
+- `custom`: use the comma-separated values in Custom apodization values.
+
+How it affects the result
+- Stronger edge taper often lowers sidelobes and clutter but widens the main lobe and can reduce peak intensity.
+- Uniform weighting usually keeps the narrowest main lobe but can produce stronger sidelobes.
+
+Practical notes
+- Elements with zero weight are effectively disabled in the transmit delay law.

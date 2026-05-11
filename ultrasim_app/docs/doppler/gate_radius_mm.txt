@@ -1,0 +1,15 @@
+Title: Gate radius
+Section: Doppler / Spectral
+Control type: setting
+
+Summary: Sets the radius of the spectral Doppler sample volume.
+
+What it means
+The app averages beamformed slow-time IQ over all pixels within this radius around the gate center.
+
+How it affects the result
+- A larger radius collects more signal and stabilizes the spectrum, but mixes velocities from a wider region.
+- A smaller radius is more localized, but can be noisier or miss the moving target if the gate is placed poorly.
+
+Practical notes
+- Choose a radius that fits well inside the vessel or moving region you want to sample.

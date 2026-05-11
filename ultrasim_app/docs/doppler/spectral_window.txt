@@ -1,0 +1,15 @@
+Title: Spec. window
+Section: Doppler / Spectral
+Control type: setting
+
+Summary: Sets the spectrogram window length in slow-time samples.
+
+What it means
+This is the number of repeated firings used per spectral segment when the app builds the velocity spectrogram.
+
+How it affects the result
+- Longer windows improve spectral frequency resolution but reduce time resolution and require more repetitions.
+- Shorter windows update more quickly over time but make the spectrum broader and less sharp.
+
+Practical notes
+- The chosen value should be comfortably smaller than the repetition count if you want a meaningful spectrogram.

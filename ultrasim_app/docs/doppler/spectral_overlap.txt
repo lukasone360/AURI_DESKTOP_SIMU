@@ -1,0 +1,15 @@
+Title: Spec. overlap
+Section: Doppler / Spectral
+Control type: setting
+
+Summary: Sets the overlap between consecutive spectrogram windows.
+
+What it means
+Overlap tells the spectrogram how many slow-time samples adjacent windows share.
+
+How it affects the result
+- Higher overlap makes the time evolution appear smoother and denser.
+- Lower overlap reduces redundancy but makes the time progression coarser.
+
+Practical notes
+- Overlap must stay below the window length.

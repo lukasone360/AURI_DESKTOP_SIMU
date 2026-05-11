@@ -1,0 +1,15 @@
+Title: Apply TGC
+Section: Reconstruction
+Control type: setting
+
+Summary: Applies time-gain compensation to the RF data before IQ demodulation.
+
+What it means
+The app calls `pymust.tgc`, which estimates a decreasing exponential trend with depth and compensates for it.
+
+How it affects the result
+- Turning TGC on often makes deeper echoes more visible and balances signal magnitude across depth.
+- Turning it off leaves the raw depth falloff in place, which can be more faithful to the uncorrected acquisition but harder to view.
+
+Practical notes
+- TGC changes the signal before beamforming, so it can affect not just display brightness but also downstream Doppler and image appearance.

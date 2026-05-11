@@ -1,0 +1,15 @@
+Title: Focus x (mm)
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Sets the lateral coordinate of the focal point for focused transmit.
+
+What it means
+This is the x-position of the point target that the transmit law is trying to focus on.
+
+How it affects the result
+- Changing Focus x steers the focal point left or right.
+- Off-axis focusing is useful for testing how well a design performs away from the centerline.
+
+Practical notes
+- This matters mainly when Mode is `focused`.

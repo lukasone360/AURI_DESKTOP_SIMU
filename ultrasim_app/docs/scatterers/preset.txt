@@ -1,0 +1,22 @@
+Title: Preset
+Section: Scatterers
+Control type: setting
+
+Summary: Chooses which built-in phantom generator to use when you click Generate Preset.
+
+What it means
+A preset is a recipe for arranging reflectors in space. It decides how the app creates the `x`, `z`, and `rc` arrays, and for flow-like presets it can also define motion through `vz`.
+
+Options in this app
+- `point_targets`: a few bright point reflectors at user-defined depths.
+- `speckle_box`: a random speckle region with no special structures.
+- `cyst_phantom`: a speckle background with a low-reflectivity circular cyst.
+- `flow_tube`: a bright tubular region with a parabolic axial velocity profile for Doppler experiments.
+- `moving_pair`: a very small moving-target phantom meant for quick Doppler and spectral testing.
+
+How it affects the result
+- Different presets test different questions: point targets are good for resolution checks, while flow presets are better for Doppler behavior.
+- Only some of the numeric controls below matter for a given preset, so it is normal if certain values have no visible effect outside their relevant preset.
+
+Practical notes
+- Use imported CSV or NPZ files when the built-in presets are too simple for the anatomy or motion pattern you want to study.

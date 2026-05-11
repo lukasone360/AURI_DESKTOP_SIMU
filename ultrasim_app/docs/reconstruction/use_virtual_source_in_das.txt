@@ -1,0 +1,15 @@
+Title: Use virtual source in DAS
+Section: Reconstruction
+Control type: setting
+
+Summary: Switches DAS beamforming to PyMUST's virtual-source transmit-distance model.
+
+What it means
+When enabled, PyMUST estimates transmit distance through a virtual-transducer construction instead of the simpler minimum-delay-distance model.
+
+How it affects the result
+- This can change how diverging or focused transmit events are interpreted during beamforming.
+- Because it changes a deeper modeling assumption, it can noticeably alter image shape and should be compared carefully.
+
+Practical notes
+- Treat this as an advanced or experimental option rather than a routine default.

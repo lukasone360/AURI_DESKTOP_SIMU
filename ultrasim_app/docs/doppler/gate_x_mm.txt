@@ -1,0 +1,15 @@
+Title: Gate x (mm)
+Section: Doppler / Spectral
+Control type: setting
+
+Summary: Sets the lateral center of the spectral Doppler gate.
+
+What it means
+This is the x-location of the circular sample volume used to extract the gate slow-time signal.
+
+How it affects the result
+- Moving the gate across the vessel can change the measured spectrum because the local velocity profile changes.
+- Placing the gate outside the moving region often yields a weak or misleading spectrum.
+
+Practical notes
+- Use the Layout and Color Doppler views together to place the gate more intentionally.

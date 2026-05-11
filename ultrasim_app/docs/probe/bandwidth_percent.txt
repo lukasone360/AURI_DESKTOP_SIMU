@@ -1,0 +1,15 @@
+Title: Bandwidth (%)
+Section: Probe
+Control type: setting
+
+Summary: Sets the pulse-echo fractional bandwidth used by the probe model.
+
+What it means
+Bandwidth influences the simulated pulse spectrum and also feeds into directivity-based auto f-number estimation.
+
+How it affects the result
+- Higher bandwidth generally corresponds to a shorter pulse and better axial resolution, but with broader frequency content.
+- Lower bandwidth tends to produce a narrowerband, longer-ringing response with less axial detail.
+
+Practical notes
+- If you are exploring chirps, bandwidth still matters because it contributes to the probe response around the center frequency.

@@ -1,0 +1,15 @@
+Title: Pitch (mm)
+Section: Probe
+Control type: setting
+
+Summary: Sets the center-to-center spacing between neighboring elements.
+
+What it means
+Pitch determines the aperture footprint and heavily influences grating-lobe risk, aperture size, and element placement.
+
+How it affects the result
+- Larger pitch spreads the aperture more quickly but can increase grating-lobe risk, especially at higher frequencies or steering angles.
+- Smaller pitch usually gives safer sampling of the aperture but packs the array more tightly.
+
+Practical notes
+- For a manually generated linear layout, pitch is what the Populate Manual Linear Layout button uses to place elements.

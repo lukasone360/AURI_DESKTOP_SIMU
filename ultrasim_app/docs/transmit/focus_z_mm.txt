@@ -1,0 +1,15 @@
+Title: Focus z (mm)
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Sets the depth of the focal point for focused transmit.
+
+What it means
+This is the z-position of the point that the transmit delays are built around.
+
+How it affects the result
+- Placing the focus near the region of interest often sharpens image quality there.
+- Moving the focus shallower or deeper changes where the beam is most concentrated.
+
+Practical notes
+- This matters mainly when Mode is `focused`.

@@ -1,0 +1,15 @@
+Title: Tube radius
+Section: Scatterers
+Control type: setting
+
+Summary: Sets the radius of the moving flow tube in the flow-tube preset.
+
+What it means
+The flow-tube preset marks a circular region as the vessel and applies a parabolic velocity profile inside it.
+
+How it affects the result
+- A larger tube fills more pixels, making Doppler easier to inspect visually.
+- A smaller tube gives a more demanding target and makes gate placement more important for spectral Doppler.
+
+Practical notes
+- This control matters only when the preset is `flow_tube`.

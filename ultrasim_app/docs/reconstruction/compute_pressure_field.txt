@@ -1,0 +1,15 @@
+Title: Compute pressure field
+Section: Reconstruction
+Control type: setting
+
+Summary: Enables a transmit pressure-field calculation on the image grid.
+
+What it means
+When enabled, the app calls `pymust.pfield` after the image reconstruction pipeline and displays the result in the Pressure tab.
+
+How it affects the result
+- Pressure-field output is extremely useful for understanding how geometry and transmit choices shape the emitted field.
+- It adds compute time, especially on large grids or when the advanced field options are aggressive.
+
+Practical notes
+- Disable this when you only need faster B-mode or Doppler iteration.

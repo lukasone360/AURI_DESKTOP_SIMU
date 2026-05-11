@@ -1,0 +1,16 @@
+Title: Circular width
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Sets the angular width of a circular or diverging wave in degrees.
+
+What it means
+This is the sector width used when computing a circular-wave transmit delay law.
+
+How it affects the result
+- A wider sector covers more area at once but spreads transmit energy more broadly.
+- A narrower sector concentrates energy more tightly but behaves less like a wide diverging transmit.
+
+Practical notes
+- This matters mainly when Mode is `circular`.
+- The value must stay between 0 and 180 degrees.

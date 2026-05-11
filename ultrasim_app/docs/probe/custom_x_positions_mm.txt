@@ -1,0 +1,16 @@
+Title: Custom x positions (mm)
+Section: Probe
+Control type: setting
+
+Summary: Defines explicit lateral coordinates for each element in custom mode.
+
+What it means
+Enter a comma-separated list, one x-position per element. The list length should match the number of elements.
+
+How it affects the result
+- Changing these values lets you test nonstandard spacing, sparse apertures, gaps, or deliberately asymmetric layouts.
+- Irregular spacing can strongly change focusing, sidelobes, and grating-lobe behavior.
+
+Practical notes
+- Use this together with Custom z positions when you want more than a flat linear layout.
+- If left empty, the app can generate centered positions automatically from element count and pitch.

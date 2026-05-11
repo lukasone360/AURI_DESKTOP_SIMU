@@ -1,0 +1,15 @@
+Title: Populate Manual Linear Layout
+Section: Probe
+Control type: button
+
+Summary: Fills the custom position fields with a centered linear array based on element count and pitch.
+
+What it does
+This is a convenience action for starting a manual layout. The app generates evenly spaced x-positions and sets all z-positions to zero.
+
+What changes when you use it
+- It gives you a quick baseline custom geometry that mirrors a conventional linear layout.
+- It also clears the custom transmit apodization field so you can rebuild a matching setup cleanly.
+
+Practical notes
+- Use this before making small manual spacing changes instead of typing a full coordinate list from scratch.

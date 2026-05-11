@@ -1,0 +1,15 @@
+Title: nz
+Section: Image / Pressure Grid
+Control type: setting
+
+Summary: Sets the number of image samples in depth.
+
+What it means
+This is the vertical resolution of the reconstruction grid.
+
+How it affects the result
+- Higher nz gives finer sampling in depth and can display axial changes more smoothly, but costs more in beamforming and pressure-field computation.
+- Lower nz runs faster but may hide small axial features or make deep structures look blocky.
+
+Practical notes
+- Pressure-field evaluation uses the same grid, so nz affects both imaging and field previews.

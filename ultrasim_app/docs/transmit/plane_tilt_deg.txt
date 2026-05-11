@@ -1,0 +1,15 @@
+Title: Plane tilt
+Section: Transmit / Acquisition
+Control type: setting
+
+Summary: Sets the steering angle of a plane wave in degrees.
+
+What it means
+This tilt is passed to `txdelay` for plane-wave mode, with zero meaning an untilted wavefront.
+
+How it affects the result
+- Steering can improve coverage of off-axis structures or support angle-dependent studies.
+- Larger steering angles can stress aperture sampling and may increase grating-lobe or edge effects.
+
+Practical notes
+- This matters mainly when Mode is `plane`.

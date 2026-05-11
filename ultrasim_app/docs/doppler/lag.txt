@@ -1,0 +1,15 @@
+Title: Lag
+Section: Doppler / Spectral
+Control type: setting
+
+Summary: Sets the slow-time lag used by the autocorrelation Doppler estimator.
+
+What it means
+PyMUST computes Doppler velocity from the phase of the lagged autocorrelation. Lag changes the time separation between compared ensemble samples.
+
+How it affects the result
+- Higher lag can improve sensitivity to slower motion but lowers the Nyquist velocity and makes aliasing happen sooner.
+- Lower lag supports faster motion without aliasing but may be less sensitive to subtle slow flow.
+
+Practical notes
+- If fast flow aliases, first consider increasing PRF or reducing lag.

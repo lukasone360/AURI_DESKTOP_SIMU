@@ -1,0 +1,15 @@
+Title: Spatial avg Z
+Section: Doppler / Spectral
+Control type: setting
+
+Summary: Sets the depth averaging window used in the autocorrelation Doppler estimator.
+
+What it means
+This is the z-dimension of the local neighborhood passed to `pymust.iq2doppler`.
+
+How it affects the result
+- Larger depth averaging smooths the map and lowers variance but reduces axial localization of the measured velocity.
+- Smaller depth averaging keeps the output more local but makes it more sensitive to noise.
+
+Practical notes
+- Coordinate spatial averaging with the vessel size you are trying to study.

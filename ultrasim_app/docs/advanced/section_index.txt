@@ -1,0 +1,12 @@
+Section: Advanced PyMUST Options
+
+Low-level field and simulation options that trade fidelity, speed, and numerical detail.
+
+Files in this section
+- db_threshold_db.txt: Sets the cutoff used when deciding which transmit-spectrum components are significant enough to include.
+- frequency_step_scale.txt: Scales the frequency-step spacing used in the field and RF simulation.
+- element_splitting.txt: Controls how many subelements PyMUST uses when splitting each transducer element.
+- full_frequency_directivity.txt: Tells PyMUST to model element directivity across the full frequency content instead of only around the center frequency.
+
+Reading tip
+- Start with the file that matches the control label you are changing, then compare neighboring controls in the same section if a result still looks confusing.
