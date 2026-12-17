@@ -1,38 +1,54 @@
-# PyMUST Desktop Ultrasound Simulator
+# Auri Acoustic Studio — PyMUST Ultrasound Belt & 3D Piezoelectric Matrix Simulator
 
-This workspace now contains a desktop GUI for exploring ultrasound probe and reconstruction settings on top of [PyMUST](https://github.com/creatis-ULTIM/PyMUST). The app is meant to let a user work entirely through controls, presets, and file import instead of code.
+A strictly physics-grounded ultrasound simulation studio built on [PyMUST](https://github.com/creatis-ULTIM/PyMUST) for exploring **multi-perspective wearable ultrasound belts**, **micro-motorized acoustic aiming**, and **2D/3D piezoelectric element matrices**.
 
-## What it supports
+## Launch the Interactive Studio (Recommended)
 
-- Built-in PyMUST probes via `getparam(...)`
-- Custom probe layouts with editable element positions and probe properties
-- Scatterer presets, CSV/NPZ scatterer import, and scenario save/load
-- `txdelay`-style focused, plane-wave, and circular transmit laws
-- `simus`, `rf2iq`, `tgc`, `dasmtx`, `bmode`, and `pfield`
-- Color Doppler from repeated firings using `iq2doppler`
-- Spectral Doppler gate analysis from the repeated beamformed IQ stack
-- Advanced controls for f-number, RX angle, apodization, chirp sweep, directivity, element splitting, and frequency sampling
-- Built-in documentation browser plus per-control `.txt` help files under `ultrasim_app/docs`
+Run the local Studio (100% offline on your machine — Python PyMUST backend + Three.js WebGL UI):
 
-## Run
-
-The compatible runtime in this environment is Python 3.13, so use the local 3.13 virtualenv:
-
-```powershell
-.\.venv313\Scripts\python run_app.py
+```bash
+.venv/bin/python run_studio.py
 ```
 
-## Notes
+This starts the local physics server at `http://127.0.0.1:8765` and opens **Auri Acoustic Studio** in your browser.
 
-- The GUI is implemented with Tkinter plus embedded matplotlib because PySide was too large for the current disk budget.
-- Custom layouts are best supported for manually spaced 2-D array faces. More exotic nonuniform geometries are exposed as experimental because PyMUST itself is primarily designed around uniform linear/convex arrays.
-- The local `MUST user guide.pdf` in the workspace is the reference document that complements the Python port.
-- Use the `Documentation` button in the app to browse explanations for each button and setting. The raw text files are also stored in `ultrasim_app/docs`.
+If you modify the frontend under `studio_ui/`, rebuild it with:
 
-## Regenerate Documentation Files
+```bash
+cd studio_ui && npm install && npm run build
+```
 
-If you need to recreate the help files manually:
+## What's Inside
 
-```powershell
-.\.venv313\Scripts\python -m ultrasim_app.help_docs
+1. **Belt vs. Handheld Studio (`ultrasim_app/physics/belt.py`, `phantoms.py`, `metrics.py`)**
+   - Apples-to-apples PyMUST comparison of a best-case single handheld probe vs. Auri's multi-perspective wrap-around belt.
+   - Exact $SE(2)$ world-to-pod transforms + 6-DOF micro-motor tilt/shift adjustments.
+   - Hero clinical phantoms with coherent Huygens specular walls and realistic rib/gas acoustic shadowing:
+     - **Cardiac Short-Axis behind Ribs** (360° myocardial wall & papillary muscle recovery + automated endocardial contour segmentation)
+     - **Abdominal Aorta Dissection & Liver Lesions** (illuminating steep intimal dissection flaps & bypassing bowel gas)
+     - **Isotropic PSF & Contrast Calibration** (measuring axial/lateral FWHM & gCNR)
+   - **Closed-Loop Micro-Motor Auto-Aiming Sweep** using a purely acoustic, label-free ROI objective.
+   - Interactive **Three.js 3D Torso, Belt, Pods & Micro-Motor Viewport**.
+
+2. **3D Piezoelectric Matrix Array Lab (`ultrasim_app/physics/matrix3d.py`)**
+   - Genuine 3D volumetric PyMUST (`simus3`, `pfield3`, `dasmtx3`, `txdelay3`).
+   - 6 selectable wearable piezo topologies: **Fermat Spiral**, **Dense 2D Planar ($N\times N$)**, **1.5D/1.75D Multi-Row Strip**, **Concentric Annular Rings**, **Mills Cross**, and **Row-Column Addressed (RCA)**.
+   - Direct tri-planar (XZ / YZ / XY C-scan) + **arbitrary doctor-requested oblique dissection slice** reconstruction, 3D pressure fields, and hardware feasibility metrics (active channels, $p/\lambda$, 3D PSF FWHM, peak sidelobe level, wearable RF link data rate).
+
+3. **Accelerated PyMUST Core & Wavefront Lab (`ultrasim_app/physics/accelerated.py`)**
+   - Exact batched multi-angle Green's kernel (validated to $<5\times 10^{-4}$ against stock `pymust.simus`, ~6–7× faster).
+   - CPWC, Diverging Wave Compounding, Multi-Line Focused Scan, Synthetic Transmit Aperture (STA), Angular Coherence Factor, and live playable `pymust.mkmovie` acoustic wavefront propagation.
+
+## Legacy Tkinter Desktop App
+
+The original Tkinter app remains available and includes bug fixes for custom curved probes and inverted B-mode Y-axes:
+
+```bash
+.venv/bin/python run_app.py
+```
+
+## Run Tests
+
+```bash
+.venv/bin/python -m unittest discover -s ultrasim_app/tests -v
 ```

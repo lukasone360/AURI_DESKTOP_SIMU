@@ -210,11 +210,16 @@ def build_param(scenario: AppScenario) -> tuple[pymust.utils.Param, np.ndarray, 
         xe, ze, _, _ = param.getElementPositions()
         default_pitch = _estimate_effective_pitch(x_positions, probe.pitch_mm * MM_TO_M)
 
+    pitch_m = float(default_pitch)
+    width_m = min(max(float(probe.width_mm) * MM_TO_M, 1e-6), pitch_m)
+    kerf_m = max(pitch_m - width_m, 0.0)
+    width_m = pitch_m - kerf_m
+
     param.Nelements = int(probe.nelements)
     param.fc = float(probe.fc_mhz) * MHZ_TO_HZ
-    param.pitch = default_pitch
-    param.width = max(float(probe.width_mm) * MM_TO_M, 1e-6)
-    param.kerf = max(float(probe.kerf_mm) * MM_TO_M, 0.0)
+    param.pitch = pitch_m
+    param.width = width_m
+    param.kerf = kerf_m
     param.bandwidth = float(probe.bandwidth_pct)
     param.height = max(float(probe.height_mm) * MM_TO_M, 1e-6)
     param.focus = max(float(probe.focus_mm) * MM_TO_M, 1e-6)
@@ -636,6 +641,7 @@ def run_simulation(scenario: AppScenario) -> SimulationResult:
     pressure_field = None
     if scenario.reconstruction.compute_pressure_field:
         pfield_input = None if np.allclose(ys, 0.0) else np.zeros_like(x_grid_m)
+        pfield_options = _build_options(scenario)
         pressure_field, _, _ = pymust.pfield(
             x_grid_m,
             pfield_input,
@@ -643,7 +649,7 @@ def run_simulation(scenario: AppScenario) -> SimulationResult:
             tx_delays_s,
             param,
             isQuick=scenario.reconstruction.quick_pressure_field,
-            options=options,
+            options=pfield_options,
         )
 
     doppler_velocity = None

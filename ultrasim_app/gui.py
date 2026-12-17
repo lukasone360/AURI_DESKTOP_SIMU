@@ -1082,7 +1082,6 @@ class UltrasimApp(tk.Tk):
         axis.set_title("B-mode")
         axis.set_xlabel("x (mm)")
         axis.set_ylabel("z (mm)")
-        axis.invert_yaxis()
         self.bmode_panel.draw()
 
     def _render_rf_iq(self, result) -> None:
@@ -1134,7 +1133,6 @@ class UltrasimApp(tk.Tk):
             axis.set_title("Pressure field (dB)")
             axis.set_xlabel("x (mm)")
             axis.set_ylabel("z (mm)")
-            axis.invert_yaxis()
         self.pressure_panel.draw()
 
     def _render_doppler(self, result) -> None:
@@ -1156,7 +1154,6 @@ class UltrasimApp(tk.Tk):
             axis.set_title("Color Doppler velocity (m/s)")
             axis.set_xlabel("x (mm)")
             axis.set_ylabel("z (mm)")
-            axis.invert_yaxis()
         self.doppler_panel.draw()
 
     def _render_spectral(self, result) -> None:
